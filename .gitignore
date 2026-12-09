@@ -1,0 +1,11 @@
+mailer/logs/
+mailer/state.json
+mailer/chat.json
+mailer/*.tmp
+mailer/activity.log
+__pycache__/
+.DS_Store
+android/release.keystore
+android/build/
+android/*.apk
+android/*.idsig

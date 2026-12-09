@@ -1,0 +1,2 @@
+id,status,priority,tier,country,university,tz,name,title,email,homepage,research_focus,match_area,recruiting,recent_relevant_paper,notes,subject,paper_used,quality,added_at,source,drafted_at,sent_at,followup_at,reply_at,reply_snippet,last_note
+adaexample_exampleuni,new,2,Target,USA,Example University,America/Chicago,Ada Example,Associate Professor,ada.example@example.edu,https://example.edu/~ada,Representation learning; robustness under distribution shift,trustworthy ML,unknown,,,,,,2027-01-01 10:00,example,,,,,,

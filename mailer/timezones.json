@@ -1,0 +1,23 @@
+{
+ "_comment": "University -> IANA timezone. Add new universities here. Unknown US rows default to America/Chicago, unknown Australian rows to Australia/Sydney. 'aliases' = name OpenAlex uses, for matching a professor's papers to their university.",
+ "default": {
+  "USA": "America/Chicago",
+  "Australia": "Australia/Sydney"
+ },
+ "tz": {
+  "America/New_York": [
+   "Example University"
+  ],
+  "America/Chicago": [],
+  "America/Denver": [],
+  "America/Los_Angeles": [],
+  "Australia/Sydney": [],
+  "Australia/Brisbane": [],
+  "Australia/Adelaide": [],
+  "Australia/Perth": [],
+  "Australia/Melbourne": []
+ },
+ "aliases": {
+  "Example University": "Example University (as named in OpenAlex)"
+ }
+}

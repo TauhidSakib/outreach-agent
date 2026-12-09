@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0b">
+<title>Outreach</title>
+<style>
+:root{--bg:#0c0c0b;--panel:#131312;--raise:#1a1a18;--line:#262624;--line2:#33332f;--ink:#ecebe4;--dim:#8d8c84;--faint:#5c5b55;
+--acc:#ff5b1f;--ok:#a6e35f;--warn:#f2c14e;--bad:#ff5c5c;--info:#8fb3ff;
+--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,Roboto,"Segoe UI",sans-serif;--mono:ui-monospace,"Roboto Mono",Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:hidden}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--faint)}
+.cap{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.sm{font-size:13px;color:var(--dim)}.faint{color:var(--faint)}
+.wrap{max-width:760px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:rgba(12,12,11,.96);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:13px 18px}
+.brand{font:13px var(--mono)}.brand b{color:var(--acc);font-weight:400}
+.sync{font:11px var(--mono);color:var(--faint);letter-spacing:.04em;cursor:pointer}
+main{padding:18px 18px 120px}
+h1{font:400 34px/1.08 var(--serif);margin:4px 0 10px;letter-spacing:-.01em}h1 em{color:var(--acc)}
+h3{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:26px 0 10px}
+.card{border:1px solid var(--line);background:var(--panel);padding:16px;margin-bottom:12px}
+.count{font:400 50px/1 var(--serif);font-variant-numeric:tabular-nums;margin:8px 0}
+.who{font:400 22px/1.2 var(--serif)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:12px 0}
+.fig{padding:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;cursor:pointer}.fig:nth-child(3n){border-right:0}
+.fig:nth-last-child(-n+3){border-bottom:0}.fig b{display:block;font:400 28px/1 var(--serif)}.fig span{font:9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.sw{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);background:var(--panel);margin-bottom:-1px}
+.sw.on{box-shadow:inset 2px 0 0 var(--ok)}.sw .t{flex:1;min-width:0}.sw .d{font-size:13px;color:var(--dim);margin-top:2px}
+.tg{position:relative;width:52px;height:28px;flex-shrink:0}.tg input{display:none}.tg i{position:absolute;inset:0;border:1px solid var(--line2)}
+.tg i:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:var(--dim);transition:.2s}
+.tg input:checked+i{border-color:var(--ok);background:rgba(166,227,95,.12)}.tg input:checked+i:before{transform:translateX(24px);background:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border:1px solid var(--line2);background:none;color:var(--ink);
+font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-decoration:none}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#120700}.btn.ok{border-color:var(--ok);color:var(--ok)}.btn.bad{color:var(--bad);border-color:transparent}
+.btn.full{width:100%}.btn.s{padding:7px 10px;font-size:11px}.btn:disabled{opacity:.4}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row.wrapx{flex-wrap:wrap}
+.li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.li .main{flex:1;min-width:0}.nm{font-weight:600}.li .sm{overflow:hidden;text-overflow:ellipsis}
+.st{display:inline-flex;align-items:center;gap:6px;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.st:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-drafted{color:var(--warn)}.s-approved{color:var(--info)}.s-sent{color:var(--bad)}.s-replied{color:var(--ok)}.s-auto_reply{color:#6fd6c9}.s-bounced{color:var(--warn)}.s-needs_email{color:var(--faint)}.s-sending{color:var(--acc)}.s-skip{color:var(--faint)}
+.cd{font:500 13px var(--mono);color:var(--acc);white-space:nowrap}
+input,textarea,select{width:100%;background:var(--panel);border:1px solid var(--line2);color:var(--ink);font:16px var(--sans);padding:12px;border-radius:0;outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}textarea.big{min-height:50vh;line-height:1.6}
+label{display:block;margin:16px 0 6px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0f0f0e;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{background:none;border:0;color:var(--faint);padding:12px 0 14px;font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;position:relative;cursor:pointer}
+nav button.on{color:var(--ink)}nav button.on:before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--acc)}
+nav .bd{margin-left:4px;font-size:10px;color:var(--acc);vertical-align:super}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;display:none}.sheet.show{display:block}
+.sheet .in{padding:0 18px 40px}
+pre{white-space:pre-wrap;word-break:break-word;font:12px/1.6 var(--mono);color:var(--dim);background:var(--panel);border:1px solid var(--line);padding:12px;margin:0}
+.toast{position:fixed;left:16px;right:16px;bottom:90px;max-width:600px;margin:0 auto;background:var(--ink);color:var(--bg);font:500 12px var(--mono);padding:12px 14px;opacity:0;transition:.2s;z-index:50;pointer-events:none}
+.toast.show{opacity:1}
+.today{border:1px solid var(--line);background:var(--panel);margin:14px 0}.today .it{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.today .it:last-child{border-bottom:0}.today .n{font:400 24px/1 var(--serif);min-width:34px;text-align:right}.today .x{flex:1;font-size:14.5px;line-height:1.45}.today .x .sm{display:block;margin-top:2px}
+.help li{margin:0 0 10px}.help{padding-left:20px;line-height:1.55}
+.newb{font:600 9.5px var(--mono);letter-spacing:.1em;color:#120700;background:var(--acc);padding:1px 5px;margin-left:6px;vertical-align:2px}
+.dl{font:11px var(--mono);color:var(--dim);white-space:nowrap}.dl.soon{color:var(--acc)}.dl.mid{color:var(--warn)}
+.seg{display:flex;border:1px solid var(--line2);margin:10px 0}.seg button{flex:1;background:none;border:0;border-right:1px solid var(--line2);color:var(--dim);padding:9px 4px;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.seg button:last-child{border-right:0}.seg button.on{background:var(--raise);color:var(--ink)}
+.li.sentrow .nm{color:var(--bad)}
+.empty{padding:28px 0;color:var(--dim);font:italic 20px var(--serif)}
+.note{border:1px solid var(--line);border-left:2px solid var(--warn);background:var(--panel);padding:12px 14px;margin-bottom:12px;font-size:14px}
+.log{font:11.5px/1.5 var(--mono);color:var(--dim);padding:6px 0;border-bottom:1px solid var(--line);word-break:break-word}
+.spin{display:inline-block;width:10px;height:10px;border:1.5px solid var(--acc);border-right-color:transparent;border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.chat{display:flex;flex-direction:column;height:calc(100dvh - 49px - 64px)}
+.cbar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--line);font:11px var(--mono);color:var(--faint)}
+.cbar b{color:var(--ink);font-weight:500}
+.msgs{flex:1;overflow:auto;padding:16px 18px}
+.m{margin-bottom:20px}.m .w{font:10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.m.u .w{color:var(--acc)}.m .tx{white-space:pre-wrap;word-wrap:break-word;line-height:1.6}.m.u .tx{border-left:2px solid var(--acc);padding-left:12px}
+.m .tx b{font-weight:600}.m .tx code{font:12.5px var(--mono);background:var(--raise);padding:1px 4px}
+.m .use{font:10.5px var(--mono);color:var(--faint);margin-top:6px}.m .att{font:11px var(--mono);color:var(--dim);margin:0 0 6px 14px}
+.step{font:11.5px var(--mono);color:var(--dim);display:flex;gap:8px;align-items:center;padding:2px 0}
+.step .sp{width:9px;height:9px;border:1.5px solid var(--acc);border-right-color:transparent;border-radius:50%;animation:s .7s linear infinite}
+.step.done .sp,.step.err .sp{animation:none;border:0;width:auto;height:auto}.step.done .sp:before{content:"✓";color:var(--ok)}.step.err .sp:before{content:"×";color:var(--bad)}
+.caret{display:inline-block;width:7px;height:15px;background:var(--acc);vertical-align:-2px;animation:p 1s infinite;margin-left:2px}@keyframes p{50%{opacity:.2}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 18px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;font:11.5px var(--mono);color:var(--dim);border:1px solid var(--line2);padding:7px 10px;background:none;cursor:pointer}
+.files{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px}.file{display:flex;align-items:center;gap:6px;border:1px solid var(--line2);padding:3px 6px 3px 3px;font:11px var(--mono);color:var(--dim);max-width:180px}
+.file img{width:26px;height:26px;object-fit:cover}.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file button{background:none;border:0;color:var(--faint);font-size:15px}
+.cin{display:flex;gap:8px;align-items:flex-end;padding:10px 14px;border-top:1px solid var(--line)}
+.cin textarea{min-height:46px;max-height:140px;height:46px;resize:none;font-size:16px}
+.attach{width:46px;height:46px;flex-shrink:0;border:1px solid var(--line2);background:none;color:var(--dim);font:20px var(--mono)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">outreach<b>/</b>agent</div><div class="sync" id="sync" onclick="load(true)">tap to refresh</div></div></header>
+<main id="main" class="wrap"><div class="empty">Loading…</div></main>
+<nav id="nav" style="display:none"><div class="wrap" id="navin"></div></nav>
+<div class="sheet" id="sheet"><div class="in wrap" id="sheetin"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fpick" multiple accept="image/*,application/pdf,.pdf,.txt,.md,.csv,.json,.tex,.bib" style="display:none" onchange="addFiles(this.files);this.value=''">
+<script src="core.js"></script>
+<script>
+/* Storage: Android = Native bridge (Keystore-encrypted, fingerprint-gated). Browser = localStorage behind a passcode screen. */
+const WEB = !window.Native;
+const N = window.Native || {
+  getSecret: k => localStorage['s_' + k] || '', setSecret: (k, v) => (localStorage['s_' + k] = v, true), clearSecret: k => { delete localStorage['s_' + k]; },
+  get: k => localStorage['p_' + k] || '', set: (k, v) => { localStorage['p_' + k] = v; }, lock: () => { sessionStorage.removeItem('unlocked'); location.reload(); } };
+const DAY = 864e5;
+const isNew = r => r.added_at && r.source !== 'master list' && Date.now() - toDate(r.added_at) < 3 * DAY;
+const dlOf = r => ((S.deadlines || {})[r.university] || {}).deadline || '';
+const dlNote = r => dlOf(r) ? dlText(dlOf(r)) : `<span class="dl faint">${(S.deadlines || {})[r.university] ? 'deadline not published yet' : 'deadline being looked up'}</span>`;
+const urgKey = r => { const d = dlOf(r); return d && d >= new Date().toISOString().slice(0, 10) ? d : '9999'; };
+const dlText = d => { if (!d) return ''; const left = Math.floor((new Date(d + 'T23:59:00+06:00') - Date.now()) / DAY);
+  const when = new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return `<span class="dl ${left < 0 ? '' : left <= 14 ? 'soon' : left <= 30 ? 'mid' : ''}">deadline ${when}${left >= 0 ? ' · ' + left + ' days left' : ' · passed'}</span>`; };
+const S = { lsort: 'deadline', lfilter: 'all', repo: N.get('repo') || '', tab: N.get('tab') || 'home', rows: [], cols: [], shared: {}, sched: [], runs: [], config: {}, q: '', chat: [], api: [], busy: false, files: [], session: { cost: 0, in: 0, out: 0 } };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LABEL = { new: 'being researched', researched: 'being written', drafted: 'needs your OK', approved: 'will be sent', sending: 'sending now', sent: 'sent', replied: 'replied', auto_reply: 'auto-reply', bounced: 'wrong email', skip: 'skipped', needs_email: 'email missing' };
+const st = s => `<span class="st s-${s}">${LABEL[s] || s}</span>`;
+const toDate = s => new Date((s || '1970-01-01 00:00').replace(' ', 'T') + ':00+06:00');
+const gh = () => Core.GH({ token: N.getSecret('github'), repo: S.repo });
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3000); }
+function dur(ms) { if (ms <= 0) return 'now'; let s = Math.floor(ms / 1e3); const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60; const p = n => String(n).padStart(2, '0'); return (d ? d + 'd ' : '') + p(h) + ':' + p(m) + ':' + p(s); }
+const fmt = (iso, tz) => new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: tz || 'Asia/Dhaka' });
+setInterval(() => document.querySelectorAll('[data-at]').forEach(e => e.textContent = dur(new Date(e.dataset.at) - Date.now())), 1000);
+const count = s => S.rows.filter(r => r.status === s).length;
+const byId = id => S.rows.find(r => r.id === id);
+async function safe(fn) { try { return await fn(); } catch (e) { if (e.code === 401) { N.clearSecret('github'); toast('GitHub token rejected. Connect again.'); render(); } else toast(e.message); } }
+
+/* ---------- browser passcode (the Android app uses the fingerprint instead) ---------- */
+async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function lockScreen() { const set = !!N.get('pass'); $('nav').style.display = 'none';
+  $('main').innerHTML = `<div style="max-width:320px;margin:12vh auto 0"><div class="cap">${set ? 'locked' : 'set a passcode'}</div><h1>${set ? 'Unlock.' : 'Protect this browser.'}</h1>
+   <form onsubmit="event.preventDefault();unlockWeb()"><input type="text" name="username" value="outreach" autocomplete="username" style="display:none"><input type="password" id="pc" autocomplete="${set ? 'current-password' : 'new-password'}" placeholder="${set ? 'Passcode' : 'New passcode (8+ characters)'}">
+   <button class="btn acc full" style="margin-top:10px">${set ? 'Unlock' : 'Save passcode'}</button></form>
+   <p class="sm">${set ? 'Your browser can fill this with your fingerprint.' : 'Asked each time this browser opens the app. Your GitHub and Claude keys stay in this browser only.'}</p></div>`; }
+async function unlockWeb() { const v = $('pc').value; if (v.length < 8) return toast('At least 8 characters');
+  const h = await sha('outreach:' + v);
+  if (!N.get('pass')) N.set('pass', h); else if (h !== N.get('pass')) return toast('Wrong passcode');
+  sessionStorage.setItem('unlocked', '1'); boot(); }
+
+/* ---------- data ---------- */
+async function load(manual) {
+  if (!N.getSecret('github')) return render();
+  $('sync').innerHTML = '<span class="spin"></span>';
+  const ok = await safe(async () => {
+    const g = gh();
+    const [tr, sh, sc, cf, runs, dls] = await Promise.all([g.getRaw('mailer/tracker.csv'), g.getRaw('mailer/shared.json'), g.getRaw('mailer/schedule.json'), g.getRaw('mailer/config.json'), g.runs(4), g.getRaw('mailer/deadlines.json')]);
+    S.deadlines = JSON.parse(dls || '{}');
+    if (!tr) throw new Error('Could not read the tracker. Check the repository name and token permissions.');
+    const p = Core.parseCSV(tr); S.rows = p.rows; S.cols = p.cols; S.shared = JSON.parse(sh || '{}'); const scj = JSON.parse(sc || '{}'); S.sched = scj.rows || []; S.limits = scj.limits || {}; S.config = JSON.parse(cf || '{}'); S.runs = runs;
+    return true;
+  });
+  $('sync').textContent = ok ? 'synced ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : 'offline · tap to retry';
+  if (ok && manual) toast('Up to date');
+  if (S.tab !== 'chat' || !$('msgs')) render(); else chatMount(true);
+}
+setInterval(() => { if (!document.hidden && !$('sheet').classList.contains('show') && !S.busy && S.tab !== 'chat') load(); }, 60000);
+
+/* ---------- navigation ---------- */
+const TABS = [['home', 'Home'], ['drafts', 'Emails'], ['leads', 'Leads'], ['chat', 'Chat'], ['more', 'More']];
+function go(t) { S.tab = t; N.set('tab', t); render(); scrollTo(0, 0); }
+function render() {
+  if (!N.getSecret('github')) { $('nav').style.display = 'none'; $('main').innerHTML = connect(); return; }
+  $('nav').style.display = 'block';
+  $('navin').innerHTML = TABS.map(([k, l]) => `<button class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')">${l}${k === 'drafts' && count('drafted') ? `<span class="bd">${count('drafted')}</span>` : ''}${k === 'replies' && count('replied') ? `<span class="bd">${count('replied')}</span>` : ''}</button>`).join('');
+  $('main').style.padding = S.tab === 'chat' ? '0' : ''; $('main').innerHTML = (V[S.tab] || V.home)();
+  if (S.tab === 'chat') chatMount();
+}
+function connect() { return `<div class="cap">first time</div><h1>Connect to your <em>repo</em>.</h1>
+ <p class="sm">The app reads and writes your private GitHub repo directly, so it works while your Mac is off.</p>
+ <div class="card sm" style="line-height:1.7">GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.<br>
+ Only select repositories: <b>your copy of this repository</b>. Permissions: <b>Contents</b> and <b>Actions</b>, both Read and write.<br>
+ <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">Open the token page</a></div>
+ <label class="cap">GitHub token</label><input id="tk" type="password" placeholder="github_pat_…" autocomplete="off">
+ <label class="cap">Repository</label><input id="rp" value="${esc(S.repo)}" autocapitalize="none">
+ <button class="btn acc full" style="margin-top:16px" onclick="saveTok()">Connect</button>
+ <p class="sm">${WEB ? 'Stored in this browser only, behind your passcode.' : 'Encrypted with your phone\'s secure hardware, unlocked with your fingerprint.'}</p>`; }
+async function saveTok() { const t = $('tk').value.trim(), r = $('rp').value.trim(); if (!t) return toast('Paste the token');
+  const x = await fetch(`https://api.github.com/repos/${r}/contents/mailer/tracker.csv`, { headers: { Authorization: 'Bearer ' + t } }).catch(() => null);
+  if (!x || !x.ok) return toast(x && x.status === 404 ? 'This token cannot see ' + r + ' (check repository access)' : 'Token rejected');
+  N.setSecret('github', t); N.set('repo', r); S.repo = r; toast('Connected'); load(); }
+
+/* ---------- views ---------- */
+const V = {
+home() {
+  const sh = S.shared, lim = S.limits || {}, nx = S.sched.find(x => x.status === 'approved' && new Date(x.at) > Date.now() - 15 * 6e4);
+  const sentN = S.rows.filter(r => r.sent_at).length, runs = sh.runners || {}, run = S.runs[0];
+  const dr = count('drafted'), ap = count('approved'), rp = count('replied'), ne = count('needs_email'), working = count('new') + count('researched');
+  const steps = (lim.steps || []).map(x => x[1]);
+  const item = (n, text, sub, act) => `<div class="it"><div class="n">${n}</div><div class="x">${text}${sub ? `<span class="sm">${sub}</span>` : ''}${act || ''}</div></div>`;
+  const sw = (k, t, d) => { const v = k === 'autodiscover' ? sh[k] !== false : !!sh[k]; return `<div class="sw ${v ? 'on' : ''}"><div class="t"><div class="cap" style="${v ? 'color:var(--ok)' : ''}">${t} · ${v ? 'on' : 'off'}</div><div class="d">${d}</div></div>
+   <label class="tg"><input type="checkbox" ${v ? 'checked' : ''} onchange="flip('${k}',this.checked)"><i></i></label></div>`; };
+  return `<div class="cap">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+  <h1>${sentN ? `<em>${sentN} sent</em>, ${rp} replied.` : 'Your outreach, <em>today</em>.'}</h1>
+  ${sh.autosend_stopped ? `<div class="note" style="border-left-color:var(--bad)">Sending is paused: ${esc(sh.autosend_stopped)}</div>` : ''}
+  <div class="today">
+   ${dr ? item(dr, `email${dr > 1 ? 's are' : ' is'} written and <b>need your OK</b>.`, 'Read them, then tap Approve on the good ones.', `<div style="margin-top:8px"><button class="btn s ok" onclick="go('drafts')">Read them</button></div>`) : ''}
+   ${item(ap, ap ? `approved email${ap > 1 ? 's' : ''} ${sh.autosend ? '<b>will be sent automatically</b>' : '<b>are waiting</b>, because auto-send is off'}.` : 'emails approved so far.',
+      nx && sh.autosend ? `Next: ${esc(nx.name)} in <span data-at="${nx.at}"></span>.` : (ap && !sh.autosend ? 'Turn on auto-send below when you are ready.' : 'Approved emails are sent Mon–Thu in each professor\'s morning.'))}
+   ${item(lim.today ?? '–', `emails at most will be sent per sending day right now.`, steps.length && lim.on ? `Grows by itself to keep your Gmail safe: ${steps.join(' → ')} a day. Never more than ${lim.per_university || 2} to one university per day.` : '')}
+   ${item(working, 'professors are being researched and written to.', `The agent finds new professors and writes new emails every day${S.config.daily_time ? ' at ' + esc(S.config.daily_time) : ''}.`)}
+   ${ne ? item(ne, 'professors have no email address yet.', 'Add one in More, or skip them.') : ''}
+   ${item(rp, rp ? `professor${rp > 1 ? 's' : ''} <b>replied</b>.` : 'replies so far.', rp ? '' : 'Professors usually take one to two weeks.', rp ? `<div style="margin-top:8px"><button class="btn s ok" onclick="go('replies')">Read replies</button></div>` : '')}
+  </div>
+  ${(() => { const u = S.rows.filter(r => !r.sent_at && !['skip', 'replied', 'needs_email'].includes(r.status) && urgKey(r) !== '9999').sort((a, b) => urgKey(a).localeCompare(urgKey(b))).slice(0, 4);
+    return u.length ? `<h3>Nearest deadlines</h3><p class="sm" style="margin-top:-4px">These professors get written to and emailed first.</p>${u.map(r => `<div class="li" onclick="openProf('${r.id}')"><div class="main"><div class="nm">${esc(r.name)}</div><div class="sm">${esc(r.university)}</div><div style="margin-top:3px">${dlNote(r)}</div></div>${st(r.status)}</div>`).join('')}<button class="btn full" style="margin-top:10px" onclick="go('leads')">See all leads</button>` : ''; })()}
+  <h3>Automation</h3>
+  ${sw('autosend', 'auto-send', 'Sends the emails you approved, at the right time. Nothing unapproved is ever sent.')}
+  ${sw('auto_approve', 'auto-approve good drafts', 'Approves emails that pass the quality check, so you don\'t have to. Emails that fail always wait for you.')}
+  ${sw('autodiscover', 'find new professors daily', 'Searches 10 universities a day for professors who fit your research.')}
+  <div class="row" style="margin-top:14px"><button class="btn acc" style="flex:1" onclick="job('discover')">Find professors now</button><button class="btn" style="flex:1" onclick="job('replies')">Check replies now</button></div>
+  <h3>Helpers</h3>
+  ${['mac', 'github'].map(k => { const v = runs[k]; const on = v && (Date.now() - toDate(v)) < (k === 'mac' ? 20 : 420) * 6e4;
+    return `<div class="li" style="cursor:default"><div class="main"><div class="nm">${k === 'mac' ? 'Your Mac' : 'Cloud (GitHub)'}</div><div class="sm">${k === 'mac' ? 'Works while the Mac is on.' : 'Works even when the Mac is off.'} Last active ${v ? esc(v.slice(5)) : 'never'}.</div></div><span class="st ${on ? 's-replied' : 's-skip'}">${on ? 'working' : 'resting'}</span></div>`; }).join('')}
+  <button class="btn full" style="margin-top:14px" onclick="openHelp()">How does this work?</button>`;
+},
+drafts() {
+  const ds = S.rows.filter(r => r.status === 'drafted').sort((a, b) => urgKey(a).localeCompare(urgKey(b))), ok = ds.filter(r => r.quality === 'ok').length, ap = S.rows.filter(r => r.status === 'approved').sort((a, b) => urgKey(a).localeCompare(urgKey(b)));
+  return `<div class="cap">emails</div><h1>${ds.length ? ds.length + ' need your OK.' : 'All caught up.'}</h1>
+  <p class="sm">Nearest deadline first. Tap a name to read the email. <b>Ready</b> = passed the automatic check. <b>Fix first</b> = something needs changing (shown at the top of the email).</p>
+  ${ok ? `<button class="btn ok full" onclick="approveOk()">Approve all ${ok} ready emails</button>` : ''}
+  ${ds.map(r => `<div class="li" onclick="openDraft('${r.id}')"><div class="main"><div class="nm">${esc(r.name)}</div><div class="sm">${esc(r.university)}</div><div class="sm" style="margin-top:3px">${esc(r.subject)}</div><div style="margin-top:3px">${dlNote(r)}</div></div>${r.quality === 'ok' ? '<span class="st s-replied">ready</span>' : '<span class="st s-drafted">fix first</span>'}</div>`).join('')}
+  ${ap.length ? `<h3>Approved · will be sent · ${ap.length}</h3><p class="sm" style="margin-top:-4px">${S.shared.autosend ? 'These go out automatically in each professor\'s morning.' : 'Waiting: turn on auto-send on Home.'}</p>${ap.map(r => `<div class="li" onclick="openDraft('${r.id}')"><div class="main"><div class="nm">${esc(r.name)}</div><div class="sm">${esc(r.university)}</div></div>${st('approved')}</div>`).join('')}` : ''}`;
+},
+leads() {
+  const f = S.lfilter, q = (S.lq || '').toLowerCase();
+  let rs = S.rows.filter(r => r.status !== 'skip' || f === 'all');
+  if (f === 'new') rs = rs.filter(isNew); else if (f === 'todo') rs = rs.filter(r => !r.sent_at && !['skip', 'replied'].includes(r.status)); else if (f === 'sent') rs = rs.filter(r => r.sent_at);
+  if (q) rs = rs.filter(r => (r.name + ' ' + r.university + ' ' + r.research_focus).toLowerCase().includes(q));
+  const today = new Date().toISOString().slice(0, 10);
+  const urg = r => { const d = dlOf(r); return d && d >= today ? d : '9999'; };
+  rs.sort(S.lsort === 'newest' ? (a, b) => (b.added_at || '').localeCompare(a.added_at || '') : S.lsort === 'name' ? (a, b) => a.name.localeCompare(b.name)
+    : (a, b) => { const soon = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10), k = r => [r.sent_at ? 1 : 0, urg(r) <= soon ? 0 : 1, r.priority || '9', urg(r), r.added_at || ''];
+        const x = k(a), y = k(b); for (let i = 0; i < 5; i++) { if (x[i] < y[i]) return -1; if (x[i] > y[i]) return 1; } return 0; });
+  const FIT = { '1': ['Theory', '#7fd1a8'], '2': ['ML', '#8fb7ff'], '3': ['Medical', '#9a9a9a'] };
+  const fit = r => { const v = FIT[r.priority]; return v ? `<span class="newb" style="background:none;border:1px solid ${v[1]};color:${v[1]}">${v[0]}</span>` : ''; };
+  const n = { all: S.rows.length, new: S.rows.filter(isNew).length, todo: S.rows.filter(r => !r.sent_at && !['skip', 'replied'].includes(r.status)).length, sent: S.rows.filter(r => r.sent_at).length };
+  const seg = (k, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" onclick="S.${k}='${v}';render()">${l}</button>`).join('')}</div>`;
+  return `<div class="cap">leads</div><h1>${n.all} professors.</h1>
+  <p class="sm">Deadlines in the next 14 days first, then your fit: <b>Theory</b> first, <b>ML</b> next, <b>Medical</b> last. <span style="color:var(--bad)">Red = already emailed.</span> <span class="newb">NEW</span> = found in the last 3 days.</p>
+  ${seg('lfilter', [['all', 'All ' + n.all], ['new', 'New ' + n.new], ['todo', 'To do ' + n.todo], ['sent', 'Sent ' + n.sent]], f)}
+  ${seg('lsort', [['deadline', 'By deadline'], ['newest', 'Newest'], ['name', 'A–Z']], S.lsort)}
+  <input placeholder="Search name, university or topic" value="${esc(S.lq || '')}" oninput="S.lq=this.value;clearTimeout(window._lf);window._lf=setTimeout(()=>{render();const i=document.querySelector('main input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)">
+  ${rs.slice(0, 400).map(r => `<div class="li ${r.sent_at ? 'sentrow' : ''}" onclick="openProf('${r.id}')"><div class="main">
+     <div class="nm">${esc(r.name)}${fit(r)}${isNew(r) ? '<span class="newb">NEW</span>' : ''}</div>
+     <div class="sm">${esc(r.university)}</div>
+     <div style="margin-top:3px">${dlNote(r)}<br><span class="dl">${r.sent_at ? 'sent ' + esc(r.sent_at) : 'added ' + esc((r.added_at || '').slice(0, 10))}</span></div></div>
+     ${st(r.status)}</div>`).join('') || '<div class="empty">Nothing here.</div>'}`;
+},
+replies() {
+  const rs = S.rows.filter(r => ['replied', 'auto_reply', 'bounced'].includes(r.status)).sort((a, b) => (a.reply_at || '') < (b.reply_at || '') ? 1 : -1);
+  return `<div class="cap">replies</div><h1>${count('replied') ? `<em>${count('replied')}</em> wrote back.` : 'No replies yet.'}</h1><p class="sm">Checked automatically every few hours. Replies often take one to two weeks.</p>
+  ${rs.map(r => `<div class="li" onclick="openProf('${r.id}')"><div class="main"><div class="nm">${esc(r.name)}</div><div class="sm">${esc(r.university)}</div>
+   <div style="font:16px/1.45 var(--serif);margin-top:6px">${r.reply_snippet ? '“' + esc(r.reply_snippet.slice(0, 160)) + '…”' : ''}</div></div>${st(r.status)}</div>`).join('')}`;
+},
+more() {
+  const ne = S.rows.filter(r => r.status === 'needs_email'), sent = S.rows.filter(r => r.sent_at).sort((a, b) => a.sent_at < b.sent_at ? 1 : -1);
+  const up = S.sched.filter(x => new Date(x.at) > Date.now() - 15 * 6e4);
+  return `<div class="cap">more</div><h1>Everything else.</h1>
+  <h3>Find a professor</h3><input id="qq" placeholder="Name, university, topic or status" value="${esc(S.q)}" oninput="S.q=this.value;clearTimeout(window._f);window._f=setTimeout(()=>$('found').innerHTML=found(),200)">
+  <div id="found">${found()}</div>
+  <h3>Send plan · estimate</h3><p class="sm" style="margin-top:-4px">When each professor would get their email. Only approved emails are actually sent.</p>${up.slice(0, 12).map(x => `<div class="li" onclick="openProf('${x.id}')"><div class="main"><div class="nm">${esc(x.name)}</div><div class="sm">${fmt(x.at)} Dhaka · ${x.status === 'approved' ? 'approved' : 'not approved yet'}</div></div><div class="cd" data-at="${x.at}"></div></div>`).join('') || '<div class="sm">Nothing scheduled.</div>'}
+  ${ne.length ? `<h3>Missing an email · ${ne.length}</h3>${ne.slice(0, 25).map(r => `<div class="li" style="display:block;cursor:default"><div class="nm">${esc(r.name)}</div><div class="sm">${esc(r.university)}</div>
+    <div class="row" style="margin-top:8px"><input id="em_${r.id}" placeholder="name@university.edu" autocapitalize="none" inputmode="email"><button class="btn acc" onclick="saveEmail('${r.id}')">Save</button></div>
+    <a class="sm" target="_blank" href="https://www.google.com/search?q=${encodeURIComponent(r.name + ' ' + r.university + ' email')}">Search the web</a></div>`).join('')}` : ''}
+  <h3>Sent · ${sent.length}</h3>${sent.slice(0, 30).map(r => `<div class="li" onclick="openProf('${r.id}')"><div class="main"><div class="nm">${esc(r.name)}</div><div class="sm">${esc(r.university)} · ${esc(r.sent_at)}</div></div>${st(r.status)}</div>`).join('') || '<div class="sm">Nothing yet.</div>'}
+  <h3>Replies</h3><button class="btn full" onclick="go('replies')">Read replies (${count('replied') + count('auto_reply')})</button>
+  <h3>Tools</h3><div class="row wrapx"><button class="btn" onclick="openAdd()">Add professor</button><button class="btn" onclick="openLog()">Activity log</button><button class="btn" onclick="job('daily')">Run daily update</button><button class="btn" onclick="job('selftest')">Cloud self-test</button></div>
+  <h3>Settings</h3><button class="btn full" onclick="openSettings()">Open settings</button>`;
+},
+chat() { return `<div class="chat"><div class="cbar" id="cbar"></div><div class="msgs" id="msgs"></div><div class="chips" id="chips"></div><div class="files" id="files"></div>
+  <div class="cin"><button class="attach" onclick="$('fpick').click()" title="Attach">+</button><textarea id="cin" placeholder="Ask or tell the agent…" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!('ontouchstart' in window)){event.preventDefault();sendChat()}" oninput="this.style.height='46px';this.style.height=Math.min(this.scrollHeight,140)+'px'"></textarea>
+  <button class="btn acc" id="csend" onclick="sendChat()">Send</button></div></div>`; }
+};
+function found() { const q = S.q.toLowerCase(); if (!q) return ''; return S.rows.filter(r => (r.name + ' ' + r.university + ' ' + r.research_focus + ' ' + (LABEL[r.status] || r.status)).toLowerCase().includes(q)).slice(0, 40)
+  .map(r => `<div class="li" onclick="openProf('${r.id}')"><div class="main"><div class="nm">${esc(r.name)}</div><div class="sm">${esc(r.university)} · ${esc(r.research_focus)}</div></div>${st(r.status)}</div>`).join('') || '<div class="sm" style="padding:10px 0">No match.</div>'; }
+
+/* ---------- actions ---------- */
+async function job(j) { await safe(async () => toast((await gh().dispatch(j)) ? 'Started in the cloud. Results in a few minutes.' : 'Could not start: the token needs Actions: Read and write.')); setTimeout(load, 5000); }
+async function flip(k, on) {
+  if (k === 'autosend' && on && !confirm('Turn on auto-send? Approved emails will go out at each professor\'s morning.')) return render();
+  await safe(async () => { const e = await gh().editJSON('mailer/shared.json', o => { o[k] = on; if (k === 'autosend' && on) delete o.autosend_stopped; }, `${k} ${on ? 'on' : 'off'}`);
+    if (e.ok) { S.shared = e.data; toast(`${k.replace('_', ' ')} ${on ? 'on' : 'off'}`); } else toast('Not saved: ' + e.error); });
+  render(); }
+async function approveOk() { if (!confirm('Approve every draft that passed the check?')) return;
+  await safe(async () => { let n = 0; const e = await gh().editTracker(rows => { n = 0; rows.forEach(r => { if (r.status === 'drafted' && r.quality === 'ok') { r.status = 'approved'; n++; } }); if (!n) return false; }, 'approve passed drafts');
+    if (e.ok) { S.rows = e.data.rows; toast(`Approved ${n}`); } }); render(); }
+async function setStatus(id, status) { await safe(async () => { const e = await gh().editTracker(rows => { const r = rows.find(x => x.id === id); if (!r || ['sent', 'sending'].includes(r.status)) return false; r.status = status; r.last_note = Core.stamp() + ' via phone'; }, `${status}: ${id}`);
+  if (e.ok && e.changed) { S.rows = e.data.rows; toast(LABEL[status] || status); } else if (!e.ok) toast('Not saved'); }); }
+async function saveEmail(id) { const v = $('em_' + id).value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(v)) return toast('Not an email address');
+  await safe(async () => { const e = await gh().editTracker(rows => { const r = rows.find(x => x.id === id); if (!r) return false; r.email = v; r.status = 'new'; r.notes = 'email added on phone'; }, `email for ${id}`);
+    if (e.ok) { S.rows = e.data.rows; toast('Saved. Researched and drafted in the next update.'); render(); } }); }
+
+/* ---------- sheets ---------- */
+function sheet(h) { $('sheetin').innerHTML = `<header style="margin:0 -18px 14px"><div class="wrap"><button class="btn s" onclick="closeSheet()">Back</button><span class="sync">outreach</span></div></header>` + h; $('sheet').classList.add('show'); $('sheet').scrollTop = 0; }
+function closeSheet() { $('sheet').classList.remove('show'); render(); }
+window.back = () => { if ($('sheet').classList.contains('show')) { closeSheet(); return true; } if (S.tab !== 'home') { go('home'); return true; } return false; };
+async function openDraft(id) { const r = byId(id); if (!r) return; sheet('<div class="empty">Loading…</div>');
+  await safe(async () => { const f = await gh().getFile(`mailer/drafts/${id}.txt`);
+  sheet(`<div class="who">${esc(r.name)}</div><div class="sm">${esc(r.title)} · ${esc(r.university)} · ${esc(r.email)}</div><div style="margin-top:6px">${st(r.status)}</div>
+   ${r.quality !== 'ok' ? `<div class="note" style="margin-top:12px">${esc(String(r.quality).replace('CHECK: ', ''))}</div>` : ''}
+   <label class="cap">Subject</label><input id="sj" value="${esc(r.subject)}">
+   <label class="cap">Email <span id="wc" class="faint"></span></label><textarea id="bd" class="big" oninput="wc()">${esc(f.text)}</textarea>
+   <div class="sm" style="margin:8px 0">Refers to: <i>${esc(r.paper_used || 'none')}</i></div>
+   <div class="row">${r.status === 'drafted' ? `<button class="btn ok" style="flex:2" onclick="saveDraft('${id}','approved')">Approve</button>` : ''}<button class="btn" style="flex:1" onclick="saveDraft('${id}')">Save</button>
+   ${r.status === 'approved' ? `<button class="btn" style="flex:1" onclick="saveDraft('${id}','drafted')">Unapprove</button>` : ''}<button class="btn bad" style="flex:1" onclick="saveDraft('${id}','skip')">Skip</button></div>
+   <button class="btn full" style="margin-top:8px" onclick="askChat('Rewrite the email to ${esc(r.name)} (id ${id}) so that ')">Rewrite with the agent</button>
+   <button class="btn full" style="margin-top:8px" onclick="openProf('${id}')">Professor details</button>`);
+  $('bd').dataset.sha = f.sha || ''; $('bd').dataset.orig = f.text; wc(); }); }
+function wc() { const b = $('bd'); if (b) $('wc').textContent = '· ' + b.value.split(/\n\s*\nBest regards/)[0].trim().split(/\s+/).length + ' words'; }
+async function saveDraft(id, status) {
+  const b = $('bd'), subj = $('sj').value.trim();
+  await safe(async () => {
+    if (b.value !== b.dataset.orig) { const r = await gh().putFile(`mailer/drafts/${id}.txt`, b.value, b.dataset.sha, `edit draft ${id} (phone)`); if (!r.ok) return toast('This draft changed elsewhere. Reopen it.'); }
+    const e = await gh().editTracker(rows => { const r = rows.find(x => x.id === id); if (!r || ['sent', 'sending'].includes(r.status)) return false; r.subject = subj; if (status) r.status = status; }, `${status || 'save'} ${id}`);
+    if (e.ok) { S.rows = e.data.rows; toast(status === 'approved' ? 'Approved. Sends at their morning.' : status === 'skip' ? 'Skipped' : status === 'drafted' ? 'Unapproved' : 'Saved'); closeSheet(); } }); }
+async function openProf(id) { const r = byId(id); if (!r) return; sheet('<div class="empty">Loading…</div>');
+  await safe(async () => { const g = gh(); const [res, rep] = await Promise.all([g.getRaw(`mailer/research/${id}.txt`), ['replied', 'auto_reply'].includes(r.status) ? g.getRaw(`mailer/replies/${id}.txt`) : '']);
+  const papers = (res.match(/RECENT PAPERS[\s\S]*?(?=\nHOMEPAGE TEXT)/) || [''])[0].replace(/^RECENT PAPERS.*\n/, '');
+  sheet(`<div class="who">${esc(r.name)}</div><div class="sm">${esc(r.title)} · ${esc(r.university)}</div><div style="margin:8px 0">${st(r.status)}</div>
+   <div class="card sm" style="line-height:1.8">${r.email ? `Email: <a href="mailto:${esc(r.email)}">${esc(r.email)}</a><br>` : ''}${r.homepage ? `<a target="_blank" href="${esc(r.homepage)}">Homepage</a><br>` : ''}
+   ${dlOf(r) ? dlText(dlOf(r)) + (((S.deadlines || {})[r.university] || {}).source_url ? ` · <a target="_blank" href="${esc(S.deadlines[r.university].source_url)}">source</a>` : '') + '<br>' : ''}
+   Focus: ${esc(r.research_focus)}<br>${r.recruiting && r.recruiting !== 'unknown' ? 'Recruiting: ' + esc(r.recruiting) + '<br>' : ''}${r.sent_at ? 'Sent: ' + esc(r.sent_at) + '<br>' : ''}${r.added_at ? 'Added: ' + esc(r.added_at) + ' (' + esc(r.source) + ')' : ''}</div>
+   ${rep ? `<h3>Their reply</h3><pre style="color:var(--ink);font:15px/1.6 var(--sans)">${esc(rep)}</pre><a class="btn full" style="margin-top:8px" target="_blank" href="https://mail.google.com/mail/u/0/#search/${encodeURIComponent(r.email)}">Open in Gmail</a>` : ''}
+   ${papers.trim() ? `<h3>Verified recent papers</h3><pre>${esc(papers.trim())}</pre>` : ''}
+   <h3>Actions</h3><div class="row wrapx">${['drafted', 'approved'].includes(r.status) ? `<button class="btn" onclick="openDraft('${id}')">Open the email</button>` : ''}
+   ${!['sent', 'sending', 'skip', 'replied'].includes(r.status) ? `<button class="btn bad" onclick="setStatus('${id}','skip').then(closeSheet)">Skip</button>` : ''}
+   ${r.status === 'sent' ? `<button class="btn" onclick="setStatus('${id}','replied').then(closeSheet)">Mark replied</button>` : ''}
+   <button class="btn" onclick="askChat('Tell me about ${esc(r.name)} (id ${id}) and how my work fits theirs.')">Ask the agent</button></div>`); }); }
+function openAdd() { sheet(`<div class="cap">add professor</div><h1>New lead.</h1>
+  <label class="cap">Name</label><input id="a_n"><label class="cap">University</label><input id="a_u"><label class="cap">Email (from an official page)</label><input id="a_e" inputmode="email" autocapitalize="none">
+  <label class="cap">Country</label><select id="a_c"><option>USA</option><option>Australia</option></select><label class="cap">Homepage</label><input id="a_h" autocapitalize="none"><label class="cap">Research focus</label><input id="a_f">
+  <button class="btn acc full" style="margin-top:16px" onclick="addProf()">Add</button>`); }
+async function addProf() { await safe(async () => { const t = Core.makeTools(gh()); const r = await t.add_professor({ name: $('a_n').value.trim(), university: $('a_u').value.trim(), email: $('a_e').value.trim(), country: $('a_c').value, homepage: $('a_h').value.trim(), focus: $('a_f').value.trim() });
+  if (r.ok) { toast('Added. Researched and drafted in the next update.'); closeSheet(); load(); } }); }
+async function openLog() { sheet('<div class="empty">Loading…</div>'); await safe(async () => { const t = await gh().getRaw('mailer/activity.log');
+  sheet(`<div class="cap">activity · both agents</div>${t.trim().split('\n').slice(-250).reverse().map(l => `<div class="log" style="${/SENT|REPLY/.test(l) ? 'color:var(--ok)' : /fail|error|BOUNCED|stopped/i.test(l) ? 'color:var(--bad)' : ''}">${esc(l)}</div>`).join('')}`); }); }
+function openSettings() { const c = S.config, caps = c.daily_cap_by_country || {}, k1 = !!N.getSecret('claude1'), k2 = !!N.getSecret('claude2');
+  sheet(`<div class="cap">settings</div><h1>Controls.</h1>
+  <h3>Claude for the chat</h3><p class="sm">Only used for chatting here; the Mac and cloud agents have their own copy. ${WEB ? 'Stored in this browser.' : 'Encrypted on this phone.'}</p>
+  <label>Account 1 ${k1 ? '<span class="st s-replied">saved</span>' : '<span class="st s-bounced">not set</span>'}</label><div class="row"><input id="k1" type="password" placeholder="sk-ant-…"><button class="btn acc" onclick="saveKey('claude1','k1')">Save</button></div>
+  <label>Account 2 (backup) ${k2 ? '<span class="st s-replied">saved</span>' : '<span class="st faint">optional</span>'}</label><div class="row"><input id="k2" type="password" placeholder="sk-ant-…"><button class="btn acc" onclick="saveKey('claude2','k2')">Save</button></div>
+  <label class="cap">Chat model</label><select id="cm" onchange="N.set('model',this.value);toast('Saved')">${['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'].map(m => `<option ${(N.get('model') || c.chat_model || 'claude-opus-5-5') === m ? 'selected' : ''} value="${m}">${m.replace('claude-', '')}${m.includes('haiku') ? ' (cheapest)' : m.includes('opus') ? ' (smartest)' : ''}</option>`).join('')}</select>
+  <h3>Sending (shared with both agents)</h3><p class="sm">${(S.limits || {}).on ? `Automatic: ${(S.limits.steps || []).map(x => x[1]).join(' → ')} emails a day, growing weekly. Saving your own numbers below turns this off.` : 'Your own limits are in use.'}</p>
+  <div class="row"><div style="flex:1"><label class="cap">Per day · USA</label><input id="cu" type="number" min="0" max="60" value="${caps.USA ?? ''}"></div><div style="flex:1"><label class="cap">Per day · Australia</label><input id="ca" type="number" min="0" max="60" value="${caps.Australia ?? ''}"></div></div>
+  <label class="cap">Daily update time (Dhaka)</label><input id="dt" type="time" value="${esc(c.daily_time || '10:00')}">
+  <label class="cap">Universities searched per day</label><input id="ud" type="number" min="1" max="20" value="${(c.discover || {}).universities_per_day ?? 10}">
+  <button class="btn acc full" style="margin-top:14px" onclick="saveConfig()">Save</button>
+  <h3>App</h3><div class="row wrapx"><button class="btn" onclick="N.lock()">Lock now</button>${WEB ? '<button class="btn" onclick="N.set(\'pass\',\'\');N.lock()">Change passcode</button>' : ''}
+  <button class="btn bad" onclick="if(confirm('Disconnect from GitHub?')){N.clearSecret('github');closeSheet()}">Disconnect</button></div>
+  <p class="sm">Repo ${esc(S.repo)} · version 1.6</p>`); }
+function saveKey(n, id) { const v = $(id).value.trim(); if (!/^sk-ant-/.test(v)) return toast('That is not a Claude API key'); N.setSecret(n, v); toast('Saved'); openSettings(); }
+async function saveConfig() { const cu = +$('cu').value, ca = +$('ca').value, dt = $('dt').value, ud = +$('ud').value;
+  await safe(async () => { const e = await gh().editJSON('mailer/config.json', c => { const nc = { USA: Math.max(0, Math.min(60, cu)), Australia: Math.max(0, Math.min(60, ca)) }; if (JSON.stringify(nc) !== JSON.stringify(c.daily_cap_by_country)) { c.daily_cap_by_country = nc; if (c.ramp) c.ramp.on = false; } if (dt) c.daily_time = dt; c.discover = c.discover || {}; c.discover.universities_per_day = Math.max(1, Math.min(20, ud || 10)); }, 'settings');
+    if (e.ok) { S.config = e.data; toast('Saved for both agents'); closeSheet(); } else toast('Not saved: ' + e.error); }); }
+
+/* ---------- chat ---------- */
+const CHIPS = ['Who has the nearest deadline?', 'What goes out next?', 'Which emails need fixing?', 'Collect new leads now', 'Who replied?', 'How much have I spent?'];
+const md = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const fk = n => n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n || 0);
+function chatMount(keepScroll) {
+  if (!$('cbar')) return;
+  $('cbar').innerHTML = `<span>this chat <b>${fk(S.session.in)}</b> in · <b>${fk(S.session.out)}</b> out · <b>$${S.session.cost.toFixed(3)}</b></span><button class="btn s" onclick="newChat()">New</button>`;
+  const m = $('msgs');
+  if (!S.chat.length) m.innerHTML = `<div style="padding:20px 0"><div class="cap">agent</div><div style="font:400 26px/1.15 var(--serif);margin:8px 0">Ask about anything in your outreach.</div>
+    <div class="sm">It reads and changes your repo directly, so it works with the Mac off. Attach screenshots or PDFs with +. It never sends email itself.</div>
+    ${N.getSecret('claude1') ? '' : '<div class="note" style="margin-top:14px">Add your Claude API key first: More → Settings.</div>'}</div>`;
+  else m.innerHTML = S.chat.map(msgHTML).join('');
+  $('chips').innerHTML = CHIPS.map(c => `<button class="chip" onclick="$('cin').value=this.textContent;sendChat()">${esc(c)}</button>`).join('');
+  drawFiles(); if (!keepScroll) m.scrollTop = m.scrollHeight;
+}
+function msgHTML(x) { return `<div class="m ${x.role === 'user' ? 'u' : 'a'}"><div class="w">${x.role === 'user' ? 'you' : 'agent'}</div>${x.files && x.files.length ? `<div class="att">attached: ${x.files.map(esc).join(', ')}</div>` : ''}
+  <div class="steps">${(x.steps || []).map(s => `<div class="step ${s.ok === false ? 'err' : s.ok ? 'done' : ''}"><span class="sp"></span>${esc(s.label)}</div>`).join('')}</div><div class="tx">${md(x.text || '')}${x.live ? '<span class="caret"></span>' : ''}</div>${x.use ? `<div class="use">${x.use}</div>` : ''}</div>`; }
+function addFiles(list) { if (S.tab !== 'chat') go('chat'); for (const f of list) { if (f.size > 15e6) { toast(f.name + ' is over 15 MB'); continue; } const rd = new FileReader(); rd.onload = () => { S.files.push({ name: f.name, type: f.type, data: rd.result }); drawFiles(); }; rd.readAsDataURL(f); } }
+function drawFiles() { const el = $('files'); if (!el) return; el.innerHTML = S.files.map((f, i) => `<div class="file">${f.type.startsWith('image/') ? `<img src="${f.data}">` : ''}<span>${esc(f.name)}</span><button onclick="S.files.splice(${i},1);drawFiles()">×</button></div>`).join(''); el.style.paddingBottom = S.files.length ? '8px' : '0'; }
+function saveChat() { try { let j = JSON.stringify({ chat: S.chat, api: S.api, session: S.session });
+    if (j.length > 1500000) j = JSON.stringify({ chat: S.chat, api: [], session: S.session });   // too big (images): keep what you saw, start a fresh context
+    N.set('chat', j); } catch (e) {} }
+function restoreChat() { try { const o = JSON.parse(N.get('chat') || '{}'); S.chat = (o.chat || []).filter(x => !x.live); S.api = o.api || []; S.session = o.session || S.session; } catch (e) {} }
+function newChat() { if (S.busy) return; S.chat = []; S.api = []; S.session = { cost: 0, in: 0, out: 0 }; saveChat(); chatMount(); }
+function askChat(t) { if ($('sheet').classList.contains('show')) $('sheet').classList.remove('show'); go('chat'); setTimeout(() => { $('cin').value = t; $('cin').focus(); }, 50); }
+let _ctx = null;
+async function context() { if (_ctx) return _ctx; const g = gh(); const [p, h] = await Promise.all([g.getRaw('mailer/PROFILE.md'), g.getRaw('mailer/AGENT_STATE.md')]);
+  _ctx = { profile: p.split('## Email rules')[0].replace(/\n{2,}/g, '\n'), handbook: h.slice(0, 20000) }; return _ctx; }
+async function sendChat() {
+  const inp = $('cin'), t = inp.value.trim(); if ((!t && !S.files.length) || S.busy) return;
+  const keys = [N.getSecret('claude1'), N.getSecret('claude2')].filter(Boolean); if (!keys.length) return toast('Add your Claude API key in More → Settings');
+  let blocks; try { blocks = Core.attachmentBlocks(S.files); } catch (e) { return toast(e.message); }
+  const files = S.files.map(f => f.name); S.files = []; inp.value = ''; inp.style.height = '46px';
+  S.busy = true; $('csend').disabled = true;
+  const ai = { role: 'assistant', text: '', steps: [], live: true }; S.chat.push({ role: 'user', text: t, files }, ai);
+  const redraw = () => { const m = $('msgs'); if (!m) return; m.innerHTML = S.chat.map(msgHTML).join(''); m.scrollTop = m.scrollHeight; };
+  redraw(); drawFiles();
+  const before = S.api.length;
+  S.api.push({ role: 'user', content: [...blocks, { type: 'text', text: t || '(see attachment)' }] });
+  const model = N.get('model') || S.config.chat_model || 'claude-opus-5-5';
+  try {
+    const ctx = await context();
+    const res = await Core.chatTurn({ keys, model, tools: Core.TOOLS, impl: Core.makeTools(gh()), messages: S.api,
+      system: Core.systemPrompt(ctx.profile, ctx.handbook, new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', dateStyle: 'full', timeStyle: 'short' })),
+      onText: d => { ai.text += d; redraw(); }, onTool: b => { ai.steps.push({ id: b.id, label: Core.LABEL[b.name] || b.name }); redraw(); },
+      onToolDone: (b, ok) => { const s = ai.steps.find(x => x.id === b.id); if (s) s.ok = ok; redraw(); }, onSwitch: () => toast('Account 1 is out of credit or limit: using account 2') });
+    const u = res.usage; S.session.cost += res.cost; S.session.in += u.input_tokens + u.cache_read_input_tokens + u.cache_creation_input_tokens; S.session.out += u.output_tokens;
+    ai.use = `${fk(u.input_tokens)} in · ${fk(u.output_tokens)} out · ${fk(u.cache_read_input_tokens)} cached · $${res.cost.toFixed(4)} · ${model.replace('claude-', '')}`;
+  } catch (e) { ai.text += (ai.text ? '\n\n' : '') + 'Error: ' + e.message; S.api.length = before; }
+  ai.text = ai.text.trim(); ai.live = false; S.busy = false; saveChat(); chatMount(); if ($('csend')) $('csend').disabled = false; load();
+}
+
+function openHelp() { N.set('seen_help', '1'); sheet(`<div class="cap">how it works</div><h1>Four steps, mostly automatic.</h1>
+  <ol class="help">
+   <li><b>Find.</b> Every day the agent finds professors whose research fits yours and looks up their official email.</li>
+   <li><b>Write.</b> It reads their recent papers and writes a short personal email for each one. You see these under <b>Emails</b>.</li>
+   <li><b>Approve.</b> You read each email and tap Approve (or turn on auto-approve for the ones that pass the check).</li>
+   <li><b>Send.</b> With auto-send on, approved emails go out Monday to Thursday, in each professor's morning, a few a day at first so Gmail trusts you. Replies appear under <b>Replies</b>.</li>
+  </ol>
+  <div class="card sm" style="line-height:1.7"><b>Never sent twice.</b> Your Mac and the cloud share the work through GitHub; each email is claimed before sending and checked against your Gmail Sent folder.<br>
+  <b>Chat.</b> Ask the agent anything ("rewrite the Tang email", "who replied?"). It can change things for you but never sends email itself.</div>
+  <button class="btn acc full" onclick="closeSheet()">Got it</button>`); }
+
+/* ---------- start ---------- */
+function boot() { if (WEB && sessionStorage.getItem('unlocked') !== '1') return lockScreen(); restoreChat(); render(); load().then(() => { if (N.getSecret('github') && !N.get('seen_help')) openHelp(); }); }
+boot();
+</script>
+</body>
+</html>

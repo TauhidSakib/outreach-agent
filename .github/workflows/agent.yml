@@ -1,0 +1,38 @@
+# The cloud copy of the outreach agent. Runs only at the times something can happen, to stay inside
+# GitHub's free 2,000 minutes a month for private repos. Coordination with the Mac copy happens through this repo.
+name: outreach-agent
+on:
+  # Scheduled runs are off in this public copy. Add a schedule block once your secrets are set.
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "What to run"
+        required: false
+        default: tick
+        type: choice
+        options: [tick, discover, daily, replies, selftest, deadlines]
+permissions:
+  contents: write
+concurrency:
+  group: outreach-agent
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Agent tick
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY_2: ${{ secrets.ANTHROPIC_API_KEY_2 }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OUTREACH_RUNNER: github
+          INPUT_JOB: ${{ github.event.inputs.job || 'tick' }}
+        run: |
+          git config user.name "outreach-agent (github)"
+          git config user.email "outreach-agent@users.noreply.github.com"
+          cd mailer && python3 runner.py

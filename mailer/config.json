@@ -1,0 +1,218 @@
+{
+ "_agent_llm_note": "false = the agent never calls Claude (no drafting, email or deadline lookups); it only sends approved emails, checks replies and plans.",
+ "_sender_note": "The Gmail address emails are sent from. Save a Gmail App Password for it in Settings (stored in the macOS Keychain, never in this file).",
+ "agent_llm": false,
+ "blackout": {
+  "Australia": [
+   [
+    "2026-12-19",
+    "2027-01-11"
+   ]
+  ],
+  "USA": [
+   [
+    "2026-12-19",
+    "2027-01-04"
+   ]
+  ]
+ },
+ "chat_model": "claude-opus-5-5",
+ "cv_by_country": {
+  "Australia": "cv/CV_Australia.pdf",
+  "USA": "cv/CV_USA.pdf"
+ },
+ "cv_filename": "CV.pdf",
+ "daily_cap_by_country": {
+  "Australia": 3,
+  "USA": 7
+ },
+ "daily_draft_limit": 40,
+ "daily_research_limit": 40,
+ "daily_time": "10:00",
+ "deadline_rush": {
+  "_note": "professors whose application deadline is within 'days' are emailed right away, any day of the week, between local_start and local_end in their time zone, not only in the Mon-Thu morning window.",
+  "days": 3,
+  "local_end": "22:00",
+  "local_start": "07:00",
+  "max_per_day": 30,
+  "on": true,
+  "per_university_per_day": 6
+ },
+ "discover": {
+  "exclude_universities": [],
+  "max_new_per_day": 30,
+  "max_per_university": 4,
+  "min_h_index": 10,
+  "universities_per_day": 10
+ },
+ "drafting": "claude_code",
+ "gap_minutes": [
+  3,
+  7
+ ],
+ "home_tz": "Asia/Dhaka",
+ "interests": {
+  "_note": "What the applicant wants, in order. 1 = theory / conceptual ML (first choice), 2 = broad ML/DL, 3 = medical AI (last option). Discovery searches 'discover_query'; every lead gets a priority from these keyword lists. Edit freely.",
+  "discover_query": "\"learning theory\" OR \"generalization bound\" OR \"sample complexity\" OR \"non-convex optimization\" OR \"implicit bias\" OR \"neural tangent kernel\" OR overparameterized OR \"mechanistic interpretability\" OR \"causal representation learning\" OR identifiability OR \"distribution shift\" OR \"out-of-distribution\" OR \"in-context learning\" OR \"PAC-Bayes\" OR \"statistical learning\" OR \"representation learning\" OR \"theoretical analysis\" OR \"deep learning theory\" OR \"optimization landscape\" OR \"adversarial robustness\"",
+  "include_medical_in_discovery": false,
+  "medical": [
+   "medic",
+   "clinic",
+   "health",
+   "radiol",
+   "patholog",
+   "mri",
+   "ct scan",
+   "x-ray",
+   "biomedical",
+   "disease",
+   "cancer",
+   "tumor",
+   "tumour",
+   "brain",
+   "retina",
+   "ehr",
+   "genom",
+   "surg",
+   "patient",
+   "alzheimer",
+   "covid",
+   "ecg",
+   "eeg"
+  ],
+  "ml": [
+   "machine learning",
+   "deep learning",
+   "neural network",
+   "artificial intelligence",
+   "computer vision",
+   "vision",
+   "image",
+   "language model",
+   "natural language",
+   "nlp",
+   "transformer",
+   "reinforcement learning",
+   "generative",
+   "diffusion",
+   "graph neural",
+   "multimodal",
+   "self-supervised",
+   "federated",
+   "data mining",
+   "recommend",
+   "speech",
+   "robot"
+  ],
+  "theory": [
+   "learning theory",
+   "statistical learning",
+   "generaliz",
+   "sample complexity",
+   "pac-bayes",
+   "pac learning",
+   "minimax",
+   "optimization",
+   "non-convex",
+   "nonconvex",
+   "convex",
+   "gradient descent",
+   "implicit bias",
+   "implicit regulari",
+   "overparameteri",
+   "over-parameteri",
+   "neural tangent",
+   "mean-field",
+   "mean field",
+   "kernel",
+   "double descent",
+   "loss landscape",
+   "scaling law",
+   "in-context learning",
+   "theor",
+   "provabl",
+   "identifiab",
+   "causal",
+   "disentangl",
+   "representation learning",
+   "information theor",
+   "information-theor",
+   "mechanistic",
+   "interpretab",
+   "explainab",
+   "attribution",
+   "model editing",
+   "robust",
+   "adversarial",
+   "distribution shift",
+   "out-of-distribution",
+   "domain generali",
+   "uncertainty",
+   "bayesian",
+   "probabilistic",
+   "geometric deep learning",
+   "equivarian",
+   "topolog",
+   "dynamical system",
+   "bandit",
+   "online learning",
+   "reinforcement learning theory",
+   "privacy",
+   "fairness",
+   "foundations of"
+  ]
+ },
+ "master_csv": "leads.csv",
+ "max_per_university_per_day": 4,
+ "min_gap_minutes": 3,
+ "models": {
+  "anthropic": "claude-haiku-5-5",
+  "gemini": "gemini-2.0-flash",
+  "openai": "gpt-4o-mini"
+ },
+ "must_send_days": 21,
+ "panel_user": "",
+ "provider": "anthropic",
+ "ramp": {
+  "_note": "the applicant 2026-12-05: 45/day from Mon Dec 7 (cap). 1-to-1 personal emails, Mon-Thu mornings, 3-7 min apart, max 2 per university per day. Bounce guard: 3 bounces/week holds the limit, 5 pauses sending.",
+  "on": true,
+  "start": "2026-11-30",
+  "steps": [
+   [
+    0,
+    25
+   ],
+   [
+    5,
+    35
+   ],
+   [
+    7,
+    45
+   ]
+  ],
+  "usa_share": 0.7
+ },
+ "reply_check_minutes": 30,
+ "send_window": {
+  "_note": "recipient local time; 0=Mon",
+  "days": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "end": "10:30",
+  "start": "08:00"
+ },
+ "sender_email": "you@example.com",
+ "sender_name": "Your Name",
+ "urgent_days": 7,
+ "urgent_extra_per_day": 5,
+ "signature": [
+  "Your Name",
+  "B.Sc. in Computer Science, Your University",
+  "Portfolio: https://example.com"
+ ],
+ "github_url": ""
+}
